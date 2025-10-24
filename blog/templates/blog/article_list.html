@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Artículos - El Blog de Brian{% endblock %}
+
+{% block content %}
+<h2>📚 Últimos Artículos</h2>
+
+{% if articles %}
+  {% for article in articles %}
+  <article>
+    <h3>
+      <a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a>
+    </h3>
+    <small>
+      <strong>Por:</strong> {{ article.author }} <strong>|</strong> {{ article.created_at|date:"d \d\e F \d\e Y" }}
+    </small>
+    <p>{{ article.content|truncatewords:50 }}</p>
+    <p><a href="{% url 'article_detail' article.pk %}">Leer artículo completo →</a></p>
+  </article>
+  {% endfor %}
+{% else %}
+  <article>
+    <p style="text-align: center; color: #7f8c8d; font-style: italic;">
+      No hay artículos todavía. ¡Vuelve pronto!
+    </p>
+  </article>
+{% endif %}
+{% endblock %}

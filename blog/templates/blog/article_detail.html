@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+  <article>
+    <h2>{{ article.title }}</h2>
+    <p><small>por {{ article.author }} — {{ article.created_at|date:"d/m/Y H:i" }}</small></p>
+    <p>{{ article.content|linebreaks }}</p>
+  </article>
+
+  <section>
+    <h3>Comentarios</h3>
+    {% if comments %}
+      <ul>
+        {% for comment in comments %}
+          <li>
+            <strong>{{ comment.name }}</strong> ({{ comment.email }})<br>
+            <small>{{ comment.created_at|date:"d/m/Y H:i" }}</small><br>
+            {{ comment.body|linebreaks }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No hay comentarios todavía.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h3>Deja un comentario</h3>
+    <form method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div style="color: red; margin-bottom: 1rem;">
+          <strong>Errores:</strong>
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+      <div>
+        <label for="{{ form.name.id_for_label }}">Nombre:</label><br>
+        {{ form.name }}
+        {% if form.name.errors %}<span style="color: red;">{{ form.name.errors }}</span>{% endif %}
+      </div>
+      <div>
+        <label for="{{ form.email.id_for_label }}">Email:</label><br>
+        {{ form.email }}
+        {% if form.email.errors %}<span style="color: red;">{{ form.email.errors }}</span>{% endif %}
+      </div>
+      <div>
+        <label for="{{ form.body.id_for_label }}">Comentario:</label><br>
+        {{ form.body }}
+        {% if form.body.errors %}<span style="color: red;">{{ form.body.errors }}</span>{% endif %}
+      </div>
+      <button type="submit">Enviar comentario</button>
+    </form>
+  </section>
+
+  <p><a href="{% url 'article_list' %}">Volver a la página principal</a></p>
+{% endblock %}
